@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f9ef"/>
+      <stop offset="100%" stop-color="#dcefd5"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="528" rx="190" ry="22" fill="#1b5e20" opacity="0.15"/>
+  <!-- Granular Bag -->
+  <rect x="245" y="95" width="310" height="420" rx="22" fill="url(#bag)" stroke="#a5d6a7" stroke-width="5"/>
+  <rect x="245" y="95" width="310" height="30" rx="10" fill="#fbc02d"/>
+  <!-- Center Graphic -->
+  <rect x="275" y="160" width="250" height="310" rx="18" fill="#ffffff"/>
+  <text x="400" y="218" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#1b5e20" text-anchor="middle">GSP</text>
+  <text x="400" y="246" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#558b2f" text-anchor="middle">CROP SCIENCE</text>
+  <circle cx="400" cy="332" r="54" fill="#e8f5e9"/>
+  <!-- Granules dots -->
+  <circle cx="382" cy="322" r="7" fill="#2e7d32"/>
+  <circle cx="404" cy="314" r="8" fill="#558b2f"/>
+  <circle cx="418" cy="334" r="7" fill="#2e7d32"/>
+  <circle cx="394" cy="346" r="8" fill="#1b5e20"/>
+  <circle cx="376" cy="342" r="6" fill="#81c784"/>
+  <text x="400" y="424" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#1b5e20" text-anchor="middle">GRANULAR (GR)</text>
+  <text x="400" y="450" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#689f38" text-anchor="middle">SOIL &amp; CROP CARE</text>
+  <!-- Badge -->
+  <rect x="520" y="60" width="210" height="44" rx="22" fill="#2e7d32"/>
+  <text x="625" y="88" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">GSP GRANULAR</text>
+</svg>

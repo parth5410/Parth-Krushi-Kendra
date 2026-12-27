@@ -1,0 +1,74 @@
+export const STORE_CONFIG = {
+  storeNameMr: 'मे. पार्थ कृषी केंद्र',
+  storeNameEn: 'Parth Krushi Kendra',
+  taglineMr: 'शेतकऱ्यांचा विश्वासू कृषी मार्गदर्शक व अधिकृत विक्रेता',
+  taglineEn: 'Trusted Agri Advisor & Authorized Dealer for Farmers',
+  addressMr: 'मानेगाव (वैराग), ता. बार्शी, जि. सोलापूर - ४१३४०२',
+  addressEn: 'Manegaon (Vairag), Tal. Barshi, Dist. Solapur - 413402',
+  villageMr: 'मानेगाव (वैराग)',
+  talukaMr: 'ता. बार्शी',
+  districtMr: 'जि. सोलापूर',
+  phones: [
+    {
+      labelMr: 'मुख्य संपर्क (WhatsApp)',
+      labelEn: 'Primary / WhatsApp',
+      display: '+91 89994 81665',
+      tel: '+918999481665',
+      whatsappNumber: '918999481665',
+      primary: true
+    },
+    {
+      labelMr: 'कृषी सल्ला व विक्री',
+      labelEn: 'Consultation & Sales',
+      display: '+91 97675 60013',
+      tel: '+919767560013',
+      whatsappNumber: '919767560013',
+      primary: false
+    },
+    {
+      labelMr: 'गोदाम व ऑर्डर चौकशी',
+      labelEn: 'Stock & Order Desk',
+      display: '+91 87882 48580',
+      tel: '+918788248580',
+      whatsappNumber: '918788248580',
+      primary: false
+    }
+  ],
+  primaryWhatsappUrl: 'https://wa.me/918999481665',
+  primaryWhatsappNumber: '918999481665',
+  hoursMr: 'सोमवार ते शनिवार: सकाळी ८:०० ते सायंकाळी ७:३० | रविवार: सकाळी ८:३० ते दुपारी २:००',
+  hoursEn: 'Mon – Sat: 8:00 AM – 7:30 PM | Sun: 8:30 AM – 2:00 PM',
+  hoursStructured: [
+    { dayMr: 'सोमवार – शनिवार', dayEn: 'Mon – Sat', time: '08:00 AM – 07:30 PM' },
+    { dayMr: 'रविवार', dayEn: 'Sunday', time: '08:30 AM – 02:00 PM' }
+  ],
+  mapQueryUrl: 'https://www.google.com/maps/search/?api=1&query=Manegaon+Vairag+Barshi+Solapur+Maharashtra',
+  images: {
+    logo: '/images/logo.jpg',
+    exterior: '/images/store-exterior.jpg',
+    interior: '/images/store-interior.jpg'
+  },
+  highlights: [
+    {
+      titleMr: '१००% अस्सल व अधिकृत माल',
+      titleEn: '100% Genuine Authorized Stock',
+      descMr: '९ नामांकित कंपन्यांचे थेट अधिकृत वितरण केंद्र'
+    },
+    {
+      titleMr: 'तज्ज्ञ पीक मार्गदर्शन',
+      titleEn: 'Expert Crop Advisory',
+      descMr: 'कांदा, ऊस, तूर, सोयाबीन व द्राक्ष पिकांसाठी अचूक मात्रा'
+    },
+    {
+      titleMr: 'थेट फोन व WhatsApp मदत',
+      titleEn: 'Direct Call & WhatsApp Support',
+      descMr: 'उपलब्धता व वापराची माहिती तात्काळ थेट दुकानातून'
+    }
+  ],
+  policyNoteMr: 'टीप: आमच्या धोरणानुसार ऑनलाइन किमती दर्शविल्या जात नाहीत. उपलब्धता, पॅक साईज आणि योग्य वापराच्या मार्गदर्शनासाठी कृपया थेट कॉल किंवा WhatsApp वर संपर्क साधा.'
+};
+
+export function buildWhatsappUrl(messageText) {
+  const encoded = encodeURIComponent(messageText);
+  return `https://wa.me/${STORE_CONFIG.primaryWhatsappNumber}?text=${encoded}`;
+}

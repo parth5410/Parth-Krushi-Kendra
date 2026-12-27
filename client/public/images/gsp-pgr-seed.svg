@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3faef"/>
+      <stop offset="100%" stop-color="#dff2d8"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="45%" stop-color="#66bb6a"/>
+      <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="525" rx="145" ry="20" fill="#2e7d32" opacity="0.14"/>
+  <!-- Cap -->
+  <rect x="358" y="95" width="84" height="42" rx="10" fill="#fbc02d"/>
+  <!-- Bottle -->
+  <path d="M362 137 L438 137 L454 185 Q476 205 476 235 L476 490 Q476 515 450 515 L350 515 Q324 515 324 490 L324 235 Q324 205 346 185 Z" fill="url(#bottle)" stroke="#a5d6a7" stroke-width="4"/>
+  <!-- Label -->
+  <rect x="334" y="232" width="132" height="232" rx="14" fill="#ffffff"/>
+  <rect x="334" y="232" width="132" height="46" rx="14" fill="#1b5e20"/>
+  <rect x="334" y="262" width="132" height="16" fill="#1b5e20"/>
+  <text x="400" y="264" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#fbc02d" text-anchor="middle">GSP</text>
+  <circle cx="400" cy="340" r="42" fill="#e8f5e9"/>
+  <!-- Sprout icon -->
+  <path d="M400 365 L400 326 M400 338 C400 320 422 314 424 328 C424 340 408 344 400 338 Z M400 344 C400 326 378 320 376 334 C376 346 392 350 400 344 Z" stroke="#2e7d32" stroke-width="4" fill="#66bb6a"/>
+  <text x="400" y="416" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#1b5e20" text-anchor="middle">PGR &amp; SEED</text>
+  <text x="400" y="440" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#558b2f" text-anchor="middle">TREATMENT</text>
+  <!-- Badge -->
+  <rect x="500" y="70" width="235" height="44" rx="22" fill="#2e7d32"/>
+  <text x="617" y="98" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">GSP PGR &amp; SEED CARE</text>
+</svg>

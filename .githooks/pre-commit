@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "[pre-commit] Running Parth Krushi Kendra integrity tests..."
+npm test
+if [ $? -ne 0 ]; then
+  echo "[pre-commit] Integrity tests failed. Commit aborted."
+  exit 1
+fi

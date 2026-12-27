@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef8f6"/>
+      <stop offset="100%" stop-color="#d5ede8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+      <ellipse cx="400" cy="528" rx="185" ry="22" fill="#00695c" opacity="0.15"/>
+      <rect x="245" y="90" width="310" height="425" rx="22" fill="#00695c" stroke="#8bc34a" stroke-width="5"/>
+      <rect x="245" y="90" width="310" height="32" rx="10" fill="#8bc34a"/>
+      <rect x="275" y="155" width="250" height="325" rx="16" fill="#ffffff"/>
+      <text x="400" y="205" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#00695c" text-anchor="middle">NISARGA CROP CARE</text>
+      <line x1="305" y1="222" x2="495" y2="222" stroke="#8bc34a" stroke-width="3"/>
+      <text x="400" y="275" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#1a1a1a" text-anchor="middle">Nisarga 0:52:34 Water So…</text>
+      <rect x="295" y="305" width="210" height="42" rx="10" fill="#eef8f6"/>
+      <text x="400" y="331" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#00695c" text-anchor="middle">100% Water Soluble MKP (P:52% K:…</text>
+      <text x="400" y="390" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#555555" text-anchor="middle">QUALITY CROP INPUT</text>
+      <rect x="305" y="415" width="190" height="36" rx="18" fill="#00695c"/>
+      <text x="400" y="438" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1 kg | 5 kg | 25 kg</text>
+    
+</svg>
