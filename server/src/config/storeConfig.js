@@ -42,9 +42,15 @@ export const STORE_CONFIG = {
     { dayMr: 'सोमवार – शनिवार', dayEn: 'Mon – Sat', time: '08:00 AM – 07:30 PM' },
     { dayMr: 'रविवार', dayEn: 'Sunday', time: '08:30 AM – 02:00 PM' }
   ],
-  mapQueryUrl: 'https://www.google.com/maps/search/?api=1&query=Manegaon+Vairag+Barshi+Solapur+Maharashtra',
+  mapQueryUrl: 'https://www.google.com/maps/search/?api=1&query=Parth+Krushi+Kendra+Manegaon+Vairag+Barshi+Solapur+Maharashtra',
+  mapDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Parth+Krushi+Kendra,+Manegaon,+Vairag,+Barshi,+Solapur,+Maharashtra+413402',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Parth+Krushi+Kendra+Manegaon+Vairag+Barshi+Solapur+Maharashtra&t=&z=14&ie=UTF8&iwloc=&output=embed',
+  coordinates: {
+    lat: 18.0589,
+    lng: 75.8009
+  },
   images: {
-    logo: '/images/logo.jpg',
+    logo: '/images/logo.png',
     exterior: '/images/store-exterior.jpg',
     interior: '/images/store-interior.jpg'
   },

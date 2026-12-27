@@ -215,6 +215,37 @@ export default function ContactPage() {
               />
             </div>
           </div>
+
+          {/* Interactive Google Map Card */}
+          <div className="card-harvest overflow-hidden">
+            <div className="flex items-center justify-between border-b border-harvest-border bg-harvest-tint/70 px-5 py-3.5">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-harvest-primary" />
+                <h3 className="font-display text-sm font-bold text-harvest-primary">
+                  दुकानाचे लोकेशन (Google Map)
+                </h3>
+              </div>
+              <a
+                href={store.mapDirectionsUrl || store.mapQueryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg bg-harvest-primary px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-harvest-primaryHover"
+              >
+                रस्ता पहा (Directions)
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+            <div className="aspect-[16/10] w-full bg-harvest-tint">
+              <iframe
+                title="मे. पार्थ कृषी केंद्र लोकेशन नकाशा"
+                src={store.mapEmbedUrl}
+                className="h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </div>
 
         {/* Right: Farmer Inquiry Form -> POST /api/inquiries -> WhatsApp Deep-Link */}

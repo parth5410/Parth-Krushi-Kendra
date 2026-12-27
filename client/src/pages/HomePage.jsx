@@ -316,6 +316,15 @@ export default function HomePage() {
                   <Phone className="h-4 w-4" />
                   थेट कॉल करा
                 </a>
+                <a
+                  href={store.mapDirectionsUrl || store.mapQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-300/50 bg-white/10 px-5 py-3 text-sm font-semibold text-amber-200 transition hover:bg-white/20"
+                >
+                  <MapPin className="h-4 w-4" />
+                  Google Maps वर रस्ता पहा
+                </a>
               </div>
             </div>
 
