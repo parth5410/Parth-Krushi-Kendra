@@ -370,6 +370,18 @@ export const AUTHORIZED_BRANDS = [
     "name": "Store Specials",
     "focus": "Additional Store Agro Inputs",
     "focusMr": "दुकानातील इतर विशेष कृषी उत्पादने"
+  },
+  {
+    "id": "mahafeed",
+    "name": "Mahafeed",
+    "focus": "Water-Soluble NPK & Micronutrients (CASTLE / MIXOL)",
+    "focusMr": "विद्राव्य NPK व सूक्ष्म अन्नद्रव्ये (Mahafeed)"
+  },
+  {
+    "id": "ipl-biologicals",
+    "name": "IPL Biologicals",
+    "focus": "Biological Crop Protection & Bio-Fungicides",
+    "focusMr": "जैविक पीक संरक्षण व बुरशीनाशके"
   }
 ];
 

@@ -13,5 +13,8 @@
     "test": "node --test server/tests/*.test.js",
     "check": "npm run test && npm run build",
     "prepare:hooks": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
   }
 }
