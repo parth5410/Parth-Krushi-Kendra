@@ -10,20 +10,20 @@ import {
   CheckCircle2,
   Clock
 } from 'lucide-react';
-import { fetchHomeData, buildWhatsappLink } from '../services/api.js';
+import { fetchHomeData } from '../services/api.js';
 import { useAsyncData, useDocumentTitle } from '../hooks/index.js';
+import { useWhatsapp } from '../components/WhatsappProvider.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 
 export default function HomePage() {
   useDocumentTitle('मुख्यपृष्ठ');
+  const { openWhatsappPicker } = useWhatsapp();
   const { data, loading, error } = useAsyncData(() => fetchHomeData(), [], {
     errorMessage: 'माहिती लोड करताना अडचण आली.'
   });
 
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    'नमस्कार मे. पार्थ कृषी केंद्र, मानेगाव (वैराग). मला खते, बियाणे किंवा कीटकनाशकांबद्दल मार्गदर्शन हवे आहे.'
-  );
+  const whatsappMessage =
+    'नमस्कार मे. पार्थ कृषी केंद्र, मानेगाव (वैराग). मला खते, बियाणे किंवा कीटकनाशकांबद्दल मार्गदर्शन हवे आहे.';
 
   if (loading) {
     return (
@@ -82,18 +82,17 @@ export default function HomePage() {
                 सर्व उत्पादने पहा
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => openWhatsappPicker(whatsappMessage)}
                 className="btn-secondary px-6 py-3.5"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp वर संपर्क
-              </a>
-              <a href="tel:+918999481665" className="btn-outline px-5 py-3.5">
+              </button>
+              <a href="tel:+918999482665" className="btn-outline px-5 py-3.5">
                 <Phone className="h-4 w-4" />
-                +91 89994 81665
+                +91 89994 82665
               </a>
             </div>
 
@@ -310,7 +309,7 @@ export default function HomePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="tel:+918999481665"
+                  href="tel:+918999482665"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
                   <Phone className="h-4 w-4" />

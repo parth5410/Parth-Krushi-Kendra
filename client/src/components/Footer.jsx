@@ -1,18 +1,18 @@
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, MapPin, Clock, ShieldCheck } from 'lucide-react';
-import { buildWhatsappLink } from '../services/api.js';
+import { Phone, MessageCircle, MapPin, Clock, ShieldCheck, Instagram } from 'lucide-react';
+import { INSTAGRAM_PROFILE } from '../services/api.js';
+import { useWhatsapp } from './WhatsappProvider.jsx';
 
 const PHONES = [
-  { label: 'मुख्य / WhatsApp', display: '+91 89994 81665', tel: '+918999481665' },
+  { label: 'मुख्य / WhatsApp', display: '+91 89994 82665', tel: '+918999482665' },
   { label: 'कृषी सल्ला व विक्री', display: '+91 97675 60013', tel: '+919767560013' },
   { label: 'गोदाम व ऑर्डर चौकशी', display: '+91 87882 48580', tel: '+918788248580' }
 ];
 
 export default function Footer() {
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    'नमस्कार मे. पार्थ कृषी केंद्र, मानेगाव (वैराग). मला उत्पादनांची उपलब्धता आणि सल्ला हवा आहे.'
-  );
+  const { openWhatsappPicker } = useWhatsapp();
+  const whatsappMessage =
+    'नमस्कार मे. पार्थ कृषी केंद्र, मानेगाव (वैराग). मला उत्पादनांची उपलब्धता आणि सल्ला हवा आहे.';
 
   return (
     <footer className="mt-16 border-t border-harvest-border bg-harvest-primary text-white pb-20 md:pb-0 print:hidden">
@@ -133,14 +133,22 @@ export default function Footer() {
                 <p>रविवार: स. ८:३० ते दु. २:००</p>
               </div>
             </div>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openWhatsappPicker(whatsappMessage)}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-700"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp वर मेसेज करा
+            </button>
+            <a
+              href={INSTAGRAM_PROFILE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-950/50 px-4 py-2.5 text-sm font-semibold text-pink-200 transition hover:bg-emerald-900"
+            >
+              <Instagram className="h-4 w-4" />
+              Instagram: {INSTAGRAM_PROFILE.handle}
             </a>
           </div>
         </div>

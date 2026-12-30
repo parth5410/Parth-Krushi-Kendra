@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, Phone, MessageCircle } from 'lucide-react';
-import { fetchCatalog, buildWhatsappLink } from '../services/api.js';
+import { fetchCatalog } from '../services/api.js';
 import { useAsyncData, useDocumentTitle } from '../hooks/index.js';
+import { useWhatsapp } from '../components/WhatsappProvider.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 
 export default function CatalogPage() {
@@ -49,11 +50,9 @@ export default function CatalogPage() {
     setSearchParams({});
   }
 
+  const { openWhatsappPicker } = useWhatsapp();
   const hasFilters = category !== 'all' || brand !== 'all' || initialSearch !== '';
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    'नमस्कार मे. पार्थ कृषी केंद्र, मला उत्पादनांची उपलब्धता आणि वापर मार्गदर्शनाबाबत माहिती हवी आहे.'
-  );
+  const whatsappMessage = 'नमस्कार मे. पार्थ कृषी केंद्र, मला उत्पादनांची उपलब्धता आणि वापर मार्गदर्शनाबाबत माहिती हवे आहे.';
 
   return (
     <div className="container-shell py-10 sm:py-12">
@@ -202,19 +201,18 @@ export default function CatalogPage() {
             <button type="button" onClick={clearAll} className="btn-outline">
               सर्व उत्पादने पहा
             </button>
-            <a href="tel:+918999481665" className="btn-primary">
+            <a href="tel:+918999482665" className="btn-primary">
               <Phone className="h-4 w-4" />
               कॉल करा
             </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openWhatsappPicker(whatsappMessage)}
               className="btn-secondary"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
-            </a>
+            </button>
           </div>
         </div>
       ) : (
@@ -231,19 +229,18 @@ export default function CatalogPage() {
           <strong>महत्त्वाची सूचना:</strong> उपलब्धता व योग्य वापराच्या अचूक मार्गदर्शनासाठी कृपया थेट दुकानाशी संपर्क साधा.
         </p>
         <div className="flex shrink-0 gap-2">
-          <a href="tel:+918999481665" className="btn-outline px-4 py-2 text-xs">
+          <a href="tel:+918999482665" className="btn-outline px-4 py-2 text-xs">
             <Phone className="h-3.5 w-3.5" />
-            +91 89994 81665
+            +91 89994 82665
           </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsappPicker(whatsappMessage)}
             className="btn-primary px-4 py-2 text-xs"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
-          </a>
+          </button>
         </div>
       </div>
     </div>

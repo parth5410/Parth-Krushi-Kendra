@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CalendarDays, Droplets, Search, Printer, MessageCircle, Sprout, Info, X } from 'lucide-react';
-import { fetchSpraySchedule, buildWhatsappLink } from '../services/api.js';
+import { fetchSpraySchedule } from '../services/api.js';
 import { useAsyncData, useDocumentTitle } from '../hooks/index.js';
+import { useWhatsapp } from '../components/WhatsappProvider.jsx';
 
 export default function SchedulePage() {
   useDocumentTitle('स्प्रे शेड्युल २०२६-२०२७');
@@ -32,10 +33,8 @@ export default function SchedulePage() {
     });
   }, [data.rows, search, filterMode]);
 
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    'नमस्कार मे. पार्थ कृषी केंद्र, मला २०२६-२०२७ स्प्रे आणि ड्रीप शेड्युल बद्दल मार्गदर्शन हवे आहे.'
-  );
+  const { openWhatsappPicker } = useWhatsapp();
+  const whatsappMessage = 'नमस्कार मे. पार्थ कृषी केंद्र, मला २०२६-२०२७ स्प्रे आणि ड्रीप शेड्युल बद्दल मार्गदर्शन हवे आहे.';
 
   if (loading) {
     return (
@@ -78,7 +77,7 @@ export default function SchedulePage() {
           </div>
           <div className="text-right text-[11px] font-mono text-gray-800 leading-snug">
             <p className="font-bold text-harvest-primary">संपर्क / WhatsApp</p>
-            <p>+91 89994 81665</p>
+            <p>+91 89994 82665</p>
             <p>+91 97675 60013 | +91 87882 48580</p>
           </div>
         </div>
@@ -116,15 +115,14 @@ export default function SchedulePage() {
             <Printer className="h-4 w-4" />
             प्रिंट / PDF
           </button>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsappPicker(whatsappMessage)}
             className="btn-primary px-4 py-2.5 text-xs"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp सल्ला
-          </a>
+          </button>
         </div>
       </div>
 
@@ -271,7 +269,7 @@ export default function SchedulePage() {
       {/* Print-Only Footer */}
       <div className="hidden print:flex mt-4 items-center justify-between border-t border-gray-300 pt-2 text-[10px] text-gray-600">
         <span>मे. पार्थ कृषी केंद्र, मानेगाव (वैराग), ता. बार्शी, जि. सोलापूर</span>
-        <span>अधिकृत कृषी सल्ला व औषध उपलब्धतेसाठी संपर्क: +91 89994 81665</span>
+        <span>अधिकृत कृषी सल्ला व औषध उपलब्धतेसाठी संपर्क: +91 89994 82665</span>
       </div>
 
       {/* Mobile Cards (Screen Only) */}

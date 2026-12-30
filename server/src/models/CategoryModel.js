@@ -4,7 +4,7 @@ export const CATEGORIES = [
     titleMr: 'खते व विद्राव्य अन्नद्रव्ये',
     titleEn: 'Fertilizers & Soluble Nutrients',
     descriptionMr: 'मातीचा पोत सुधारणारी NPK, पोटॅश, आणि ठिबक/फवारणीसाठी १००% विद्राव्य खते.',
-    brands: ['Mahadhan', 'Jay Kisan', 'IPL', 'Fertis HYDRA', 'GSFC (Sardar)', 'Aries Agro', 'Nisarga Crop Care', 'Vanita Agro'],
+    brands: ['Mahadhan', 'Jay Kisan', 'RCF', 'IPL', 'Fertis HYDRA', 'GSFC (Sardar)', 'Aries Agro', 'Nisarga Crop Care', 'Vanita Agro'],
     image: '/images/cat_fertilizers.jpg'
   },
   {

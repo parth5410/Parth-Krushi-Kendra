@@ -48,7 +48,32 @@ export function submitFarmerInquiry(payload) {
   });
 }
 
-export function buildWhatsappLink(phoneNumber = '918999481665', text = '') {
-  const base = `https://wa.me/${phoneNumber}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+export const INSTAGRAM_PROFILE = {
+  handle: '@parth_krushi_kendra',
+  url: 'https://www.instagram.com/parth_krushi_kendra/'
+};
+
+export const WHATSAPP_NUMBERS = [
+  {
+    labelMr: 'मुख्य संपर्क (WhatsApp)',
+    display: '+91 89994 82665',
+    number: '918999482665'
+  },
+  {
+    labelMr: 'गोदाम व ऑर्डर चौकशी (WhatsApp)',
+    display: '+91 87882 48580',
+    number: '918788248580'
+  }
+];
+
+export function buildWhatsappLink(phoneNumber = '918999482665', text = '') {
+  const base = `https://api.whatsapp.com/send?phone=${phoneNumber}`;
+  return text ? `${base}&text=${encodeURIComponent(text)}` : base;
+}
+
+export function buildWhatsappLinks(text = '') {
+  return WHATSAPP_NUMBERS.map((item) => ({
+    ...item,
+    url: buildWhatsappLink(item.number, text)
+  }));
 }

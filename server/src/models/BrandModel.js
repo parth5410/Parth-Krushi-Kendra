@@ -382,6 +382,12 @@ export const AUTHORIZED_BRANDS = [
     "name": "IPL Biologicals",
     "focus": "Biological Crop Protection & Bio-Fungicides",
     "focusMr": "जैविक पीक संरक्षण व बुरशीनाशके"
+  },
+  {
+    "id": "rcf",
+    "name": "RCF",
+    "focus": "Suphala NPK, Sujala Water-Soluble & Fertilizers",
+    "focusMr": "सुफला NPK, सुजला विद्राव्य खते व कृषी पोषण"
   }
 ];
 
