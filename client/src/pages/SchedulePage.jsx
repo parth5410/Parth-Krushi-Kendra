@@ -1,5 +1,16 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, Droplets, Search, Printer, MessageCircle, Sprout, Info, X } from 'lucide-react';
+import {
+  CalendarDays,
+  Droplets,
+  Search,
+  Printer,
+  MessageCircle,
+  Sprout,
+  Info,
+  X,
+  Clock,
+  RotateCcw
+} from 'lucide-react';
 import { fetchSpraySchedule } from '../services/api.js';
 import { useAsyncData, useDocumentTitle } from '../hooks/index.js';
 import { useWhatsapp } from '../components/WhatsappProvider.jsx';
@@ -32,6 +43,20 @@ export default function SchedulePage() {
       );
     });
   }, [data.rows, search, filterMode]);
+
+  const counts = useMemo(() => {
+    let drip = 0;
+    let major = 0;
+    let gap = 0;
+    for (const row of data.rows) {
+      if (row.drip) drip += 1;
+      if (row.disease.includes('मोठा स्प्रे')) major += 1;
+      if (row.disease === 'गॅप') gap += 1;
+    }
+    return { all: data.rows.length, drip, major, gap };
+  }, [data.rows]);
+
+  const hasFilters = search.trim() !== '' || filterMode !== 'all';
 
   const { openWhatsappPicker } = useWhatsapp();
   const whatsappMessage = 'नमस्कार मे. पार्थ कृषी केंद्र, मला २०२६-२०२७ स्प्रे आणि ड्रीप शेड्युल बद्दल मार्गदर्शन हवे आहे.';
@@ -127,8 +152,8 @@ export default function SchedulePage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="mt-6 rounded-2xl border border-harvest-border bg-white p-4 shadow-soft print:hidden">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-6 rounded-2xl border border-harvest-border bg-white p-4 shadow-soft sm:p-5 print:hidden">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-harvest-muted" />
             <input
@@ -136,40 +161,78 @@ export default function SchedulePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="दिवस (उदा. 10), रोग (डावणी, थ्रिप्स, भुरी) किंवा औषधाचे नाव शोधा..."
-              className="w-full rounded-xl border border-harvest-border bg-harvest-surface py-2.5 pl-10 pr-9 text-sm text-harvest-ink placeholder:text-harvest-muted/70 focus:border-harvest-primary focus:outline-none focus:ring-2 focus:ring-harvest-primary/20"
+              className="w-full rounded-xl border border-harvest-border bg-harvest-surface py-2.5 pl-10 pr-9 text-sm text-harvest-ink placeholder:text-harvest-muted/70 focus:border-harvest-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-harvest-primary/20"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-harvest-muted hover:text-harvest-ink"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-harvest-muted hover:bg-harvest-border/40 hover:text-harvest-ink"
                 aria-label="Clear search"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all', label: `सर्व दिवस (${data.rows.length})` },
-              { id: 'drip', label: 'ड्रीप एप्लीकेशन' },
-              { id: 'major', label: 'मोठे स्प्रे (१ ते ४)' },
-              { id: 'gap', label: 'गॅप दिवस' }
-            ].map((tab) => (
+          <div className="flex items-center justify-between gap-2 lg:justify-end">
+            <span className="rounded-lg border border-harvest-border bg-harvest-surface px-3 py-2 font-mono text-xs font-semibold text-harvest-primary">
+              दाखवलेले: {filteredRows.length} / {data.rows.length} दिवस
+            </span>
+            {hasFilters && (
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setFilterMode(tab.id)}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                  filterMode === tab.id
-                    ? 'border-harvest-primary bg-harvest-primary text-white'
-                    : 'border-harvest-border bg-harvest-surface text-harvest-ink hover:border-harvest-primary'
-                }`}
+                onClick={() => {
+                  setSearch('');
+                  setFilterMode('all');
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-harvest-border px-3 py-2 text-xs font-semibold text-harvest-muted transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
               >
-                {tab.label}
+                <RotateCcw className="h-3.5 w-3.5" />
+                रीसेट
               </button>
-            ))}
+            )}
+          </div>
+        </div>
+
+        {/* Segmented Filter Tabs */}
+        <div className="mt-3.5 border-t border-harvest-border/70 pt-3.5">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-harvest-border/80 bg-harvest-surface/70 p-1.5 sm:grid-cols-4">
+            {[
+              { id: 'all', label: 'सर्व दिवस', count: counts.all, icon: CalendarDays },
+              { id: 'drip', label: 'ड्रीप एप्लीकेशन', count: counts.drip, icon: Droplets },
+              { id: 'major', label: 'मोठे स्प्रे (१ ते ४)', count: counts.major, icon: Sprout },
+              { id: 'gap', label: 'गॅप दिवस', count: counts.gap, icon: Clock }
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = filterMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilterMode(tab.id)}
+                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-harvest-primary/40 ${
+                    isActive
+                      ? 'bg-harvest-primary text-white shadow-sm hover:bg-harvest-primary hover:text-white focus:text-white'
+                      : 'bg-white/70 text-harvest-ink hover:bg-white hover:text-harvest-primary'
+                  }`}
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{tab.label}</span>
+                  </span>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] leading-none ${
+                      isActive
+                        ? 'bg-white/20 text-white'
+                        : 'border border-harvest-border/80 bg-white text-harvest-muted'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

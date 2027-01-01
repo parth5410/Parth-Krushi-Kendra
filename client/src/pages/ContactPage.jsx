@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Phone,
@@ -8,7 +8,12 @@ import {
   CheckCircle2,
   ExternalLink,
   Send,
-  Instagram
+  Instagram,
+  ChevronDown,
+  Check,
+  Sprout,
+  Search,
+  X
 } from 'lucide-react';
 import { fetchContactInfo, submitFarmerInquiry, INSTAGRAM_PROFILE } from '../services/api.js';
 
@@ -41,6 +46,36 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitResult, setSubmitResult] = useState(null);
+  const [cropMenuOpen, setCropMenuOpen] = useState(false);
+  const [cropQuery, setCropQuery] = useState('');
+  const cropMenuRef = useRef(null);
+  const cropSearchInputRef = useRef(null);
+
+  const filteredCrops = useMemo(() => {
+    const q = cropQuery.trim().toLowerCase();
+    if (!q) return CROP_SUGGESTIONS;
+    return CROP_SUGGESTIONS.filter((crop) => crop.toLowerCase().includes(q));
+  }, [cropQuery]);
+
+  useEffect(() => {
+    if (!cropMenuOpen) return undefined;
+    const handleClickOutside = (event) => {
+      if (cropMenuRef.current && !cropMenuRef.current.contains(event.target)) {
+        setCropMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setCropMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => cropSearchInputRef.current?.focus(), 0);
+    return () => {
+      clearTimeout(focusTimer);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [cropMenuOpen]);
 
   useEffect(() => {
     let active = true;
@@ -384,23 +419,97 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-harvest-border bg-harvest-surface px-4 py-3 text-sm text-harvest-ink focus:border-harvest-primary focus:outline-none focus:ring-2 focus:ring-harvest-primary/20"
                   />
                 </div>
-                <div>
+                <div className="relative" ref={cropMenuRef}>
                   <label htmlFor="cropType" className="mb-1.5 block text-sm font-semibold text-harvest-ink">
                     पीक (Crop Type)
                   </label>
-                  <select
+                  <button
                     id="cropType"
-                    name="cropType"
-                    value={form.cropType}
-                    onChange={handleChange}
-                    className="w-full rounded-xl border border-harvest-border bg-harvest-surface px-4 py-3 text-sm text-harvest-ink focus:border-harvest-primary focus:outline-none focus:ring-2 focus:ring-harvest-primary/20"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={cropMenuOpen}
+                    onClick={() => setCropMenuOpen((prev) => !prev)}
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm transition ${
+                      cropMenuOpen
+                        ? 'border-harvest-primary bg-white text-harvest-ink ring-2 ring-harvest-primary/20'
+                        : 'border-harvest-border bg-harvest-surface text-harvest-ink hover:border-harvest-primary/60'
+                    }`}
                   >
-                    {CROP_SUGGESTIONS.map((crop) => (
-                      <option key={crop} value={crop}>
-                        {crop}
-                      </option>
-                    ))}
-                  </select>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Sprout className="h-4 w-4 shrink-0 text-harvest-primary" />
+                      <span className="truncate font-medium">{form.cropType}</span>
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-harvest-muted transition-transform ${
+                        cropMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {cropMenuOpen && (
+                    <div
+                      role="listbox"
+                      aria-labelledby="cropType"
+                      className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-xl border border-harvest-border bg-white shadow-xl"
+                    >
+                      <div className="border-b border-harvest-border/80 bg-harvest-surface/60 p-2">
+                        <div className="relative">
+                          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-harvest-muted" />
+                          <input
+                            ref={cropSearchInputRef}
+                            type="text"
+                            value={cropQuery}
+                            onChange={(e) => setCropQuery(e.target.value)}
+                            placeholder="पीक शोधा (उदा. कांदा, Onion, ऊस)..."
+                            className="w-full rounded-lg border border-harvest-border bg-white py-1.5 pl-8 pr-7 text-xs text-harvest-ink placeholder:text-harvest-muted/70 focus:border-harvest-primary focus:outline-none"
+                          />
+                          {cropQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setCropQuery('')}
+                              aria-label="शोध रिकामा करा"
+                              className="absolute right-2 top-1/2 -translate-y-1/2 text-harvest-muted hover:text-harvest-ink"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="max-h-56 overflow-y-auto p-1.5">
+                        {filteredCrops.length === 0 ? (
+                          <p className="px-3 py-3 text-center text-xs text-harvest-muted">
+                            "{cropQuery}" साठी पीक आढळले नाही
+                          </p>
+                        ) : (
+                          filteredCrops.map((crop) => {
+                            const isSelected = form.cropType === crop;
+                            return (
+                              <button
+                                key={crop}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => {
+                                  setForm((prev) => ({ ...prev, cropType: crop }));
+                                  setCropMenuOpen(false);
+                                  setCropQuery('');
+                                }}
+                                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
+                                  isSelected
+                                    ? 'bg-harvest-primary/10 font-semibold text-harvest-primary'
+                                    : 'text-harvest-ink hover:bg-harvest-surface'
+                                }`}
+                              >
+                                <span>{crop}</span>
+                                {isSelected && <Check className="h-4 w-4 shrink-0 text-harvest-primary" />}
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
