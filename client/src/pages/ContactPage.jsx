@@ -7,9 +7,10 @@ import {
   Clock,
   CheckCircle2,
   ExternalLink,
-  Send
+  Send,
+  Instagram
 } from 'lucide-react';
-import { fetchContactInfo, submitFarmerInquiry } from '../services/api.js';
+import { fetchContactInfo, submitFarmerInquiry, INSTAGRAM_PROFILE } from '../services/api.js';
 
 const CROP_SUGGESTIONS = [
   'कांदा (Onion)',
@@ -139,9 +140,9 @@ export default function ContactPage() {
                     >
                       <Phone className="h-4 w-4" />
                     </a>
-                    {phone.primary && (
+                    {(phone.primary || phone.whatsappNumber === '918788248580') && (
                       <a
-                        href={store.primaryWhatsappUrl}
+                        href={`https://api.whatsapp.com/send?phone=${phone.whatsappNumber}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-harvest-primary px-3 text-xs font-semibold text-white hover:bg-harvest-primaryHover"
@@ -195,6 +196,29 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-harvest-border/70 pt-5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
+                  <Instagram className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-base font-bold text-harvest-ink">Instagram</h3>
+                  <p className="font-mono text-xs font-semibold text-harvest-muted">
+                    {INSTAGRAM_PROFILE.handle}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={INSTAGRAM_PROFILE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-600 px-4 py-2 text-xs font-bold text-white transition hover:opacity-90"
+              >
+                Follow करा
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -274,16 +298,31 @@ export default function ContactPage() {
                     <p className="mt-1 font-mono text-xs text-emerald-800">
                       नोंदणी क्र.: {submitResult.inquiry?.id}
                     </p>
-                    <a
-                      href={submitResult.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary mt-4 px-5 py-2.5 text-xs"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      ही माहिती WhatsApp वर पाठवा
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      {(submitResult.whatsappUrls || [{ display: '+91 89994 82665', url: submitResult.whatsappUrl }]).map((wa) => (
+                        <a
+                          key={wa.display}
+                          href={wa.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary px-4 py-2.5 text-xs"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          WhatsApp: {wa.display}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                      {submitResult.whatsappUrls?.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => submitResult.whatsappUrls.forEach((wa) => window.open(wa.url, '_blank', 'noopener,noreferrer'))}
+                          className="btn-secondary px-4 py-2.5 text-xs"
+                        >
+                          <Send className="h-4 w-4" />
+                          दोन्हीवर पाठवा
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { WhatsappProvider } from './components/WhatsappProvider.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import ProductDetailPage from './pages/ProductDetailPage.jsx';
@@ -27,18 +28,20 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <Layout>
-      <ScrollToTop />
-      <ErrorBoundary>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/products" element={<CatalogPage />} />
-          <Route path="/products/:slug" element={<ProductDetailPage />} />
-          <Route path="/schedule" element={<SchedulePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </ErrorBoundary>
-    </Layout>
+    <WhatsappProvider>
+      <Layout>
+        <ScrollToTop />
+        <ErrorBoundary>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/products" element={<CatalogPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage />} />
+            <Route path="/schedule" element={<SchedulePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </ErrorBoundary>
+      </Layout>
+    </WhatsappProvider>
   );
 }

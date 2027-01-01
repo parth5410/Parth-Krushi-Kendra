@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Package, MessageCircle } from 'lucide-react';
-import { buildWhatsappLink } from '../services/api.js';
+import { useWhatsapp } from './WhatsappProvider.jsx';
 
 export default function ProductCard({ product }) {
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    `नमस्कार मे. पार्थ कृषी केंद्र, मला "${product.nameMr}" (${product.nameEn}) बद्दल उपलब्धता व वापराचे मार्गदर्शन हवे आहे.`
-  );
+  const { openWhatsappPicker } = useWhatsapp();
+  const whatsappMessage = `नमस्कार मे. पार्थ कृषी केंद्र, मला "${product.nameMr}" (${product.nameEn}) बद्दल उपलब्धता व वापराचे मार्गदर्शन हवे आहे.`;
 
   return (
     <article className="card-harvest group flex h-full flex-col overflow-hidden hover:-translate-y-0.5 hover:border-harvest-primary/60 hover:shadow-elevated">
@@ -72,15 +70,14 @@ export default function ProductCard({ product }) {
             वापर व माहिती
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsappPicker(whatsappMessage)}
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-harvest-primary px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-harvest-primaryHover"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
-          </a>
+          </button>
         </div>
       </div>
     </article>

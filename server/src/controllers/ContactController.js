@@ -1,4 +1,4 @@
-import { STORE_CONFIG, buildWhatsappUrl } from '../config/storeConfig.js';
+import { STORE_CONFIG, buildWhatsappUrl, buildWhatsappUrls } from '../config/storeConfig.js';
 import { createInquiry, getAllInquiries } from '../models/InquiryModel.js';
 import { getProductBySlug } from '../models/ProductModel.js';
 
@@ -70,13 +70,16 @@ export const ContactController = {
     }
     lines.push('कृपया उपलब्धता व योग्य वापराबाबत मार्गदर्शन करावे.');
 
-    const whatsappUrl = buildWhatsappUrl(lines.join('\n'));
+    const text = lines.join('\n');
+    const whatsappUrl = buildWhatsappUrl(text);
+    const whatsappUrls = buildWhatsappUrls(text);
 
     res.status(201).json({
       success: true,
       message: 'तुमची चौकशी नोंदवली गेली आहे. थेट संवादासाठी WhatsApp वर पाठवा.',
       inquiry,
-      whatsappUrl
+      whatsappUrl,
+      whatsappUrls
     });
   }
 };

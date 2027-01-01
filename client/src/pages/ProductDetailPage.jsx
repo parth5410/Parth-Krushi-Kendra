@@ -12,10 +12,12 @@ import {
 } from 'lucide-react';
 import { fetchProductDetail } from '../services/api.js';
 import { useAsyncData, useDocumentTitle } from '../hooks/index.js';
+import { useWhatsapp } from '../components/WhatsappProvider.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
+  const { openWhatsappPicker } = useWhatsapp();
   const { data, loading, error } = useAsyncData(() => fetchProductDetail(slug), [slug], {
     errorMessage: 'उत्पादन आढळले नाही.'
   });
@@ -186,19 +188,22 @@ export default function ProductDetailPage() {
 
           {/* Direct Contact CTAs (NO Pricing / NO 'दर विचारा') */}
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            <a href="tel:+918999481665" className="btn-outline py-3.5 text-sm">
+            <a href="tel:+918999482665" className="btn-outline py-3.5 text-sm">
               <Phone className="h-4 w-4" />
-              थेट कॉल: +91 89994 81665
+              थेट कॉल: +91 89994 82665
             </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() =>
+                openWhatsappPicker(
+                  `नमस्कार मे. पार्थ कृषी केंद्र, मला "${product.nameMr}" (${product.nameEn}) बद्दल उपलब्धता, पॅक साईज आणि योग्य वापराचे मार्गदर्शन हवे आहे.`
+                )
+              }
               className="btn-primary py-3.5 text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp वर उपलब्धता तपासा
-            </a>
+            </button>
           </div>
           <Link
             to={`/contact?product=${encodeURIComponent(product.slug)}`}

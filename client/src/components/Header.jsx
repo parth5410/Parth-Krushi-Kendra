@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, MapPin } from 'lucide-react';
-import { buildWhatsappLink } from '../services/api.js';
+import { Phone, MessageCircle, Menu, X, MapPin, Instagram } from 'lucide-react';
+import { INSTAGRAM_PROFILE } from '../services/api.js';
+import { useWhatsapp } from './WhatsappProvider.jsx';
 
 const NAV_ITEMS = [
   { to: '/', labelMr: 'मुख्यपृष्ठ', labelEn: 'Home', end: true },
@@ -13,10 +14,8 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const whatsappUrl = buildWhatsappLink(
-    '918999481665',
-    'नमस्कार मे. पार्थ कृषी केंद्र, मला कृषी उत्पादने व पीक मार्गदर्शनाबद्दल माहिती हवी आहे.'
-  );
+  const { openWhatsappPicker } = useWhatsapp();
+  const whatsappMessage = 'नमस्कार मे. पार्थ कृषी केंद्र, मला कृषी उत्पादने व पीक मार्गदर्शनाबद्दल माहिती हवी आहे.';
 
   return (
     <header className="sticky top-0 z-40 border-b border-harvest-border bg-harvest-surface/95 backdrop-blur-md print:hidden">
@@ -28,8 +27,8 @@ export default function Header() {
             <span>मानेगाव (वैराग), ता. बार्शी, जि. सोलापूर — अधिकृत कृषी सेवा केंद्र</span>
           </div>
           <div className="flex items-center gap-4 font-mono text-[11px]">
-            <a href="tel:+918999481665" className="hover:text-amber-200 transition">
-              +91 89994 81665
+            <a href="tel:+918999482665" className="hover:text-amber-200 transition">
+              +91 89994 82665
             </a>
             <span className="opacity-40">|</span>
             <a href="tel:+919767560013" className="hover:text-amber-200 transition">
@@ -38,6 +37,16 @@ export default function Header() {
             <span className="opacity-40">|</span>
             <a href="tel:+918788248580" className="hover:text-amber-200 transition">
               +91 87882 48580
+            </a>
+            <span className="opacity-40">|</span>
+            <a
+              href={INSTAGRAM_PROFILE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-pink-200 hover:text-white transition"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              {INSTAGRAM_PROFILE.handle}
             </a>
           </div>
         </div>
@@ -93,19 +102,18 @@ export default function Header() {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <a href="tel:+918999481665" className="btn-outline px-4 py-2.5 text-xs">
+          <a href="tel:+918999482665" className="btn-outline px-4 py-2.5 text-xs">
             <Phone className="h-4 w-4" />
             कॉल करा
           </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsappPicker(whatsappMessage)}
             className="btn-primary px-4 py-2.5 text-xs"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp
-          </a>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}

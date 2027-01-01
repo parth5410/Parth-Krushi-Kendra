@@ -1,0 +1,22 @@
+[
+  {
+    "id": "inq-aed24be8",
+    "farmerName": "Rushikesh chavan",
+    "phone": "9225534033",
+    "village": "manegaon",
+    "cropType": "कांदा (Onion)",
+    "productSlug": null,
+    "message": "",
+    "createdAt": "2026-12-30T03:37:46.742Z"
+  },
+  {
+    "id": "inq-2e0d0d29",
+    "farmerName": "PARTH Malwade",
+    "phone": "8788248580",
+    "village": "vairag",
+    "cropType": "कांदा (Onion)",
+    "productSlug": null,
+    "message": "tan nashak",
+    "createdAt": "2026-12-30T03:23:44.347Z"
+  }
+]

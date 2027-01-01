@@ -4,6 +4,7 @@ import { EXTRA_COMPANY_PRODUCTS } from '../data/companyProducts.js';
 import { STORE_INVENTORY_PRODUCTS } from '../data/storeInventory.js';
 import { COMPANY_CATALOG_UPDATES } from '../data/companyCatalogUpdates.js';
 import { EXCEL_CATALOG_PRODUCTS } from '../data/excelCatalogProducts.js';
+import { FERTILIZER_CATALOG_PRODUCTS } from '../data/fertilizerCatalogProducts.js';
 
 /**
  * Product Schema (No Online Pricing / No "दर विचारा")
@@ -1304,7 +1305,8 @@ export const PRODUCTS = [
   ...EXTRA_COMPANY_PRODUCTS,
   ...STORE_INVENTORY_PRODUCTS,
   ...COMPANY_CATALOG_UPDATES,
-  ...EXCEL_CATALOG_PRODUCTS
+  ...EXCEL_CATALOG_PRODUCTS,
+  ...FERTILIZER_CATALOG_PRODUCTS
 ];
 
 function hydrateProduct(product) {

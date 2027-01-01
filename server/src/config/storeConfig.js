@@ -12,9 +12,9 @@ export const STORE_CONFIG = {
     {
       labelMr: 'मुख्य संपर्क (WhatsApp)',
       labelEn: 'Primary / WhatsApp',
-      display: '+91 89994 81665',
-      tel: '+918999481665',
-      whatsappNumber: '918999481665',
+      display: '+91 89994 82665',
+      tel: '+918999482665',
+      whatsappNumber: '918999482665',
       primary: true
     },
     {
@@ -34,8 +34,26 @@ export const STORE_CONFIG = {
       primary: false
     }
   ],
-  primaryWhatsappUrl: 'https://wa.me/918999481665',
-  primaryWhatsappNumber: '918999481665',
+  primaryWhatsappUrl: 'https://api.whatsapp.com/send?phone=918999482665',
+  primaryWhatsappNumber: '918999482665',
+  instagram: {
+    handle: '@parth_krushi_kendra',
+    url: 'https://www.instagram.com/parth_krushi_kendra/'
+  },
+  whatsappNumbers: [
+    {
+      labelMr: 'मुख्य संपर्क (WhatsApp)',
+      labelEn: 'Primary / WhatsApp',
+      display: '+91 89994 82665',
+      number: '918999482665'
+    },
+    {
+      labelMr: 'गोदाम व ऑर्डर चौकशी (WhatsApp)',
+      labelEn: 'Stock & Order Desk',
+      display: '+91 87882 48580',
+      number: '918788248580'
+    }
+  ],
   hoursMr: 'सोमवार ते शनिवार: सकाळी ८:०० ते सायंकाळी ७:३० | रविवार: सकाळी ८:३० ते दुपारी २:००',
   hoursEn: 'Mon – Sat: 8:00 AM – 7:30 PM | Sun: 8:30 AM – 2:00 PM',
   hoursStructured: [
@@ -74,7 +92,14 @@ export const STORE_CONFIG = {
   policyNoteMr: 'टीप: आमच्या धोरणानुसार ऑनलाइन किमती दर्शविल्या जात नाहीत. उपलब्धता, पॅक साईज आणि योग्य वापराच्या मार्गदर्शनासाठी कृपया थेट कॉल किंवा WhatsApp वर संपर्क साधा.'
 };
 
-export function buildWhatsappUrl(messageText) {
+export function buildWhatsappUrl(messageText, phoneNumber = STORE_CONFIG.primaryWhatsappNumber) {
   const encoded = encodeURIComponent(messageText);
-  return `https://wa.me/${STORE_CONFIG.primaryWhatsappNumber}?text=${encoded}`;
+  return `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encoded}`;
+}
+
+export function buildWhatsappUrls(messageText) {
+  return STORE_CONFIG.whatsappNumbers.map((entry) => ({
+    ...entry,
+    url: buildWhatsappUrl(messageText, entry.number)
+  }));
 }
